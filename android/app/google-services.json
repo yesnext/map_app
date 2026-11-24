@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "855746080922",
+    "project_id": "journalmap-17352",
+    "storage_bucket": "journalmap-17352.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:855746080922:android:b466430ebce4c1a2d92f23",
+        "android_client_info": {
+          "package_name": "com.example.mapshit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyB-b3QwP2o-msSZAmwTXNwjstyy0QCjk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

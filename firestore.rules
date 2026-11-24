@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Match any document in the 'users' collection
+    match /users/{userId} {
+      // Allow any authenticated user to read profiles
+      allow read: if request.auth != null;
+      // Allow users to update their own profile
+      allow write: if request.auth != null && request.auth.uid == userId;
+
+      // Subcollection: friends
+      match /friends/{friendId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if request.auth != null && (request.auth.uid == userId || request.auth.uid == friendId);
+      }
+
+      // Subcollection: friendRequests
+      match /friendRequests/{requesterId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if request.auth != null && (request.auth.uid == userId || request.auth.uid == requesterId);
+      }
+
+      // Subcollection: journals
+      match /journals/{journalId} {
+        allow read: if request.auth != null && (
+          request.auth.uid == userId || 
+          resource.data.get('isPublic', false) == true ||
+          exists(/databases/$(database)/documents/users/$(userId)/friends/$(request.auth.uid))
+        );
+        allow write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // Allow finding users by email (if you have a separate collection or query)
+    // If you are querying 'users' collection directly, the above rules might need 'list' permission.
+    // However, for privacy, usually you don't want to list ALL users.
+    // If you search by exact email, you might need a specific index or rule.
+  }
+}
